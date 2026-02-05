@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Appointment Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hospital Appointment Management System</h1>
+
+    <h2>Book Appointment</h2>
+    <form id="appointmentForm">
+        <label>Patient Name</label>
+        <input type="text" id="patientName" required>
+
+        <label>Age</label>
+        <input type="number" id="age" required>
+
+        <label>Doctor</label>
+        <select id="doctor" required>
+            <option value="">Select Doctor</option>
+            <option>Dr. Smith (Cardiology)</option>
+            <option>Dr. Kumar (Orthopedics)</option>
+            <option>Dr. John (Dermatology)</option>
+            <option>Dr. Priya (Pediatrics)</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" id="date" required>
+
+        <label>Time</label>
+        <input type="time" id="time" required>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <h2>Appointment List</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Patient Name</th>
+                <th>Age</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody id="appointmentTable">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let name = document.getElementById("patientName").value;
+        let age = document.getElementById("age").value;
+        let doctor = document.getElementById("doctor").value;
+        let date = document.getElementById("date").value;
+        let time = document.getElementById("time").value;
+
+        let table = document.getElementById("appointmentTable");
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = name;
+        row.insertCell(1).innerText = age;
+        row.insertCell(2).innerText = doctor;
+        row.insertCell(3).innerText = date;
+        row.insertCell(4).innerText = time;
+
+        document.getElementById("appointmentForm").reset();
+        alert("Appointment booked successfully!");
+    });
+</script>
+
+</body>
+</html>
